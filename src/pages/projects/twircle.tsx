@@ -35,7 +35,7 @@ export default function Page() {
         )}
         <iframe
           ref={setIframeEl}
-          src="/notion/twircle/index.html"
+          src="/notion/twircleSns/index.html"
           className="w-full h-full border-0"
           style={{ visibility: loading ? "hidden" : "visible" }}
         />
