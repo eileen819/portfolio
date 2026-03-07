@@ -1,12 +1,12 @@
 import { useIframeThemePatch } from "@/hooks/useIframeThemePatch";
 import { Loader } from "lucide-react";
 import Head from "next/head";
-import { useRef } from "react";
+import { useState } from "react";
 
 export default function Page() {
-  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [iframeEl, setIframeEl] = useState<HTMLIFrameElement | null>(null);
 
-  const { loading } = useIframeThemePatch(iframeRef);
+  const { loading } = useIframeThemePatch(iframeEl);
 
   return (
     <>
@@ -34,7 +34,7 @@ export default function Page() {
           </div>
         )}
         <iframe
-          ref={iframeRef}
+          ref={setIframeEl}
           src="/notion/newflix/index.html"
           className="w-full h-full border-0"
           style={{ visibility: loading ? "hidden" : "visible" }}

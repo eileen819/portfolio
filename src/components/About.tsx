@@ -4,28 +4,41 @@ export default function About() {
   return (
     <section
       id="about"
-      className="md:h-[300] scroll-mt-16 md:flex md:justify-between md:items-center mt-6"
+      className="scroll-mt-16 pt-6 md:flex md:items-center md:justify-between md:gap-8"
     >
-      <div className="mx-auto border-2 border-gray-200 w-48 h-48 md:w-64 md:h-64 rounded-full shrink-0 overflow-hidden mb-4 md:mr-6">
+      <div
+        className="
+          mx-auto mb-5 h-48 w-48 shrink-0 overflow-hidden rounded-full
+          border border-zinc-200 bg-white
+          dark:border-zinc-800 dark:bg-zinc-900
+          md:mx-0 md:mb-0 md:h-64 md:w-64
+        "
+      >
         <Image
           src="/images/avatar.png"
-          alt="avatar"
+          alt="황현주 프로필 이미지"
+          loading="eager"
           width={350}
           height={350}
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover"
         />
       </div>
-      <div className="flex flex-col text-center md:text-right">
-        <h1 className="text-4xl font-bold md:text-5xl mb-2">황현주</h1>
-        <span className="text-xl md:text-xl mb-4">프론트엔드 개발자</span>
-        <p className="mb-6">
-          사용자에게 자연스럽고 직관적인 경험을 제공하기 위해 <br />
-          데이터 흐름과 인터랙션을 세밀하게 설계합니다. <br />
-          React, Next.js, Typescript를 활용해
-          <br />
-          실무 수준의 서비스를 직접 구현하며 구조적 사고를 익혀왔습니다. <br />
-          기능의 완성도와 사용자의 편의성을 함께 고려하는 프론트엔드 개발을
-          지향합니다.
+
+      <div className="text-center md:text-right">
+        <h1 className="mb-2 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 md:text-5xl">
+          황현주
+        </h1>
+        <p className="mb-4 text-xl text-zinc-600 dark:text-zinc-400">
+          프론트엔드 개발자
+        </p>
+        <p className="leading-7 text-zinc-700 dark:text-zinc-300">
+          사용자 경험을 중심으로 데이터 흐름과 인터랙션을 설계하는 프론트엔드
+          개발자입니다.
+          <br /> React와 Next.js 기반으로 SNS, OTT, AI 추천 서비스를 구현하며
+          인증, 상태 관리, 실시간 데이터 처리, 외부 API 연동 등 실제 서비스
+          기능을 개발했습니다.
+          <br /> 구조적인 문제 해결과 완성도 높은 웹 경험을 만드는 것을 목표로
+          합니다.
         </p>
       </div>
     </section>

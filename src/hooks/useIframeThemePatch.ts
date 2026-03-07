@@ -1,4 +1,4 @@
-import { RefObject, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 type Options = {
   styleId?: string;
@@ -60,7 +60,7 @@ const defaultCss = () => `
 `;
 
 export function useIframeThemePatch(
-  iframeRef: RefObject<HTMLIFrameElement | null>,
+  iframeEl: HTMLIFrameElement | null,
   options: Options = {},
 ) {
   const [loading, setLoading] = useState(true);
@@ -72,11 +72,11 @@ export function useIframeThemePatch(
   } = options;
 
   useEffect(() => {
-    const iframe = iframeRef.current;
-    if (!iframe) return;
+    // const iframe = iframeRef.current;
+    if (!iframeEl) return;
 
     const applyTheme = () => {
-      const doc = iframe.contentDocument;
+      const doc = iframeEl.contentDocument;
       if (!doc) return;
 
       const root = doc.documentElement;
@@ -84,6 +84,12 @@ export function useIframeThemePatch(
 
       const isDark = getIsDark();
       root.classList.toggle("dark", isDark);
+
+      const links = doc.querySelectorAll("a");
+      links.forEach((link) => {
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
 
       if (!doc.head) return;
 
@@ -98,24 +104,39 @@ export function useIframeThemePatch(
     };
 
     const onLoad = () => {
-      applyTheme();
-      setLoading(false);
+      try {
+        applyTheme();
+      } finally {
+        setLoading(false);
+      }
     };
-    iframe.addEventListener("load", onLoad);
+    iframeEl.addEventListener("load", onLoad);
 
-    const observer = new MutationObserver(applyTheme);
+    // ✅ load 이벤트를 놓쳤을 때 대비
+    if (iframeEl.contentDocument?.readyState === "complete") {
+      onLoad();
+    } else {
+      // 초기에 한번은 시도 (readyState가 아직 complete 아니어도)
+      try {
+        applyTheme();
+      } catch {}
+    }
+
+    const observer = new MutationObserver(() => {
+      try {
+        applyTheme();
+      } catch {}
+    });
     observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
     });
 
-    applyTheme();
-
     return () => {
-      iframe.removeEventListener("load", onLoad);
+      iframeEl.removeEventListener("load", onLoad);
       observer.disconnect();
     };
-  }, [iframeRef, styleId, getIsDark, css]);
+  }, [iframeEl, styleId, getIsDark, css]);
 
   return { loading };
 }
