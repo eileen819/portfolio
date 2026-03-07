@@ -63,7 +63,7 @@ const projects = [
   {
     id: 5,
     url: "/projects/coin-list",
-    image: "/images/projects/coinList_image.png",
+    image: "/images/projects/coinlist_image.png",
     title: "📈 Coin List",
     meta: "React · Data Dashboard",
     description:
