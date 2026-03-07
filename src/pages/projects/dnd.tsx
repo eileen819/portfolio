@@ -35,7 +35,7 @@ export default function Page() {
         )}
         <iframe
           ref={setIframeEl}
-          src="/notion/dnd/index.html"
+          src="/notion/dndToDo/index.html"
           className="w-full h-full border-0"
           style={{ visibility: loading ? "hidden" : "visible" }}
         />
