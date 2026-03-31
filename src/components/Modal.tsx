@@ -160,9 +160,9 @@ export default function Modal({
                             {currentTab.keypoints.map((point, idx) => (
                               <li
                                 key={idx}
-                                className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400"
+                                className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400"
                               >
-                                <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-zinc-400 dark:bg-zinc-600" />
+                                <div className="h-1 w-1 rounded-full bg-zinc-400 dark:bg-zinc-600" />
                                 <span>{point}</span>
                               </li>
                             ))}
@@ -197,34 +197,38 @@ export default function Modal({
 
               {/* 링크 버튼 */}
               <div className="mt-6 flex gap-3">
-                <Link
-                  href={selectedProject.links.gitHub}
-                  target="_blank"
-                  className="
+                {selectedProject.links.gitHub && (
+                  <Link
+                    href={selectedProject.links.gitHub}
+                    target="_blank"
+                    className="
                     inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-zinc-200
                     bg-white px-4 py-3 text-sm font-medium text-zinc-700
                     transition-colors duration-200 hover:bg-zinc-100
                     dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300
                     dark:hover:bg-zinc-700
                   "
-                >
-                  <Github size={18} />
-                  GitHub
-                </Link>
+                  >
+                    <Github size={18} />
+                    GitHub
+                  </Link>
+                )}
 
-                <Link
-                  href={selectedProject.links.demo}
-                  target="_blank"
-                  className="
+                {selectedProject.links.demo && (
+                  <Link
+                    href={selectedProject.links.demo}
+                    target="_blank"
+                    className="
                     inline-flex flex-1 items-center justify-center gap-2 rounded-lg
                     bg-zinc-900 px-4 py-3 text-sm font-medium text-white
                     transition-colors duration-200 hover:bg-zinc-700
                     dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300
                   "
-                >
-                  <ArrowUpRight size={18} />
-                  Demo
-                </Link>
+                  >
+                    <ArrowUpRight size={18} />
+                    Demo
+                  </Link>
+                )}
               </div>
             </div>
           </div>

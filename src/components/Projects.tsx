@@ -89,36 +89,40 @@ export default function Projects() {
               </div>
 
               <div className="mt-auto flex items-center gap-2 pt-5">
-                <Link
-                  href={p.links.gitHub}
-                  target="_blank"
-                  className="
+                {p.links.gitHub && (
+                  <Link
+                    href={p.links.gitHub}
+                    target="_blank"
+                    className="
                     inline-flex items-center gap-1 rounded-full border border-zinc-200
                     bg-white px-3 py-2 text-sm font-medium text-zinc-700
                     transition-colors duration-200 hover:bg-zinc-100
                     dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300
                     dark:hover:bg-zinc-800
                   "
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <Github size={16} />
-                  GitHub
-                </Link>
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <Github size={16} />
+                    GitHub
+                  </Link>
+                )}
 
-                <Link
-                  href={p.links.demo}
-                  target="_blank"
-                  className="
+                {p.links.demo && (
+                  <Link
+                    href={p.links.demo}
+                    target="_blank"
+                    className="
                     inline-flex items-center gap-1 rounded-full
                     bg-zinc-900 px-3 py-2 text-sm font-medium text-white
                     transition-colors duration-200 hover:bg-zinc-700
                     dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300
                   "
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <ArrowUpRight size={16} />
-                  Demo
-                </Link>
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <ArrowUpRight size={16} />
+                    Demo
+                  </Link>
+                )}
               </div>
             </div>
           </article>

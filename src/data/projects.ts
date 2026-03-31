@@ -8,7 +8,7 @@ export interface Project {
   skills: string[];
   links: {
     gitHub: string;
-    demo: string;
+    demo?: string;
   };
   tags: string[];
   details: {
@@ -22,6 +22,92 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 0,
+    url: "/projects/react-webpack-starter",
+    image:
+      "/images/projects/react-webpack-starter/react-webpack-starter_image.png",
+    title: "⚙️ React Webpack Starter",
+    meta: "React · Webpack Starter",
+    description:
+      "React 실행 환경과 번들링 구조를 Webpack으로 직접 구성하고, 코드 스플리팅과 자산 로딩 흐름을 검증한 스타터 프로젝트입니다.",
+    skills: ["React", "TypeScript", "Webpack", "React Router", "CSS"],
+    links: {
+      gitHub: "https://github.com/eileen819/react-webpack-starter",
+    },
+    tags: ["번들링_구조", "코드_스플리팅", "개발환경_구성"],
+    details: {
+      tabs: [
+        {
+          title: "개요",
+          screenshot: [
+            "/images/projects/react-webpack-starter/react-webpack-starter_image.png",
+          ],
+          description:
+            "공통 Layout과 라우트 구조를 기반으로 구성한 대시보드형 데모 화면입니다.",
+          keypoints: [
+            "Overview를 기본 화면으로 구성",
+            "Analytics, Customers, Settings 페이지를 라우트 단위로 분리",
+            "UI보다 실행 환경과 번들링 구조 검증에 초점을 둔 데모 구성",
+          ],
+        },
+        {
+          title: "아키텍처",
+          screenshot: [
+            "/images/projects/react-webpack-starter/react_webpack_starter_architecture_01.png",
+            "/images/projects/react-webpack-starter/react_webpack_starter_architecture_02.png",
+          ],
+          description:
+            "Webpack 설정 분리, React 실행 흐름, 개발 환경과 운영 빌드 결과를 구조적으로 정리한 화면입니다.",
+          keypoints: [
+            "webpack.common.js / webpack.dev.js / webpack.prod.js로 설정 분리",
+            "React Router와 공통 Layout 위에 페이지 단위 lazy loading 구성",
+            "운영 빌드에서 공통 청크 분리와 CSS 추출 구조 적용",
+          ],
+        },
+        {
+          title: "코드 스플리팅",
+          screenshot: [
+            "/images/projects/react-webpack-starter/react_webpack_starter_code_splitting.png",
+          ],
+          description:
+            "React.lazy와 Bundle Analyzer를 통해 라우트 단위 코드 분할과 청크 분리 결과를 검증한 화면입니다.",
+          keypoints: [
+            "Analytics, Customers, Settings 페이지를 React.lazy로 분리",
+            "초기 번들에 모든 페이지 코드를 포함하지 않도록 구성",
+            "Bundle Analyzer로 엔트리 번들, 공통 청크, 페이지 청크 분리 여부 확인",
+          ],
+        },
+        {
+          title: "네트워크 검증",
+          screenshot: [
+            "/images/projects/react-webpack-starter/react_webpack_starter_network_01.png",
+            "/images/projects/react-webpack-starter/react_webpack_starter_network_02.png",
+          ],
+          description:
+            "브라우저 Network 탭을 통해 초기 진입과 라우트 전환 시 청크 요청 흐름을 비교한 화면입니다.",
+          keypoints: [
+            "초기 진입 시 필요한 초기 청크만 로드",
+            "특정 라우트 진입 시 해당 페이지 청크가 추가 요청되는 흐름 확인",
+            "코드 분할 결과가 실제 네트워크 요청에 반영되는지 검증",
+          ],
+        },
+        {
+          title: "스타일 / 라우팅",
+          screenshot: [
+            "/images/projects/react-webpack-starter/react_webpack_starter_style_routing.png",
+          ],
+          description:
+            "개발 · 운영 환경의 스타일 처리 차이와 SPA direct access fallback 흐름을 정리한 화면입니다.",
+          keypoints: [
+            "개발 환경에서는 style-loader로 스타일을 DOM에 주입",
+            "운영 환경에서는 MiniCssExtractPlugin으로 CSS 파일을 분리",
+            "historyApiFallback을 통해 direct access 시 index.html fallback 처리",
+          ],
+        },
+      ],
+    },
+  },
   {
     id: 1,
     url: "/projects/datemode",
